@@ -36,7 +36,7 @@ def smape(y, yhat):
     # rumus di laporan: 100% * mean( |Y - Yhat| / (|Y| + |Yhat|) )
     denom = np.abs(y) + np.abs(yhat)
     denom = np.where(denom == 0, np.nan, denom)
-    return float(np.nanmean(np.abs(y - yhat) / denom) * 100)
+    return float(np.nanmean(np.abs(y - yhat) / (denom / 2)) * 100)
 
 rows_koef = []
 rows_eval = []

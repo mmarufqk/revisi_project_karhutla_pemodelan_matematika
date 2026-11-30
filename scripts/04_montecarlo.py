@@ -159,7 +159,7 @@ bars = ax.bar(labels, probs, color=colors, edgecolor="black")
 for b, p in zip(bars, probs):
     ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5,
             f"{p:.1f}%", ha="center", fontsize=10, fontweight="bold")
-ax.set_ylim(0, 15)
+ax.set_ylim(0, max(probs) * 1.15)
 ax.set_ylabel("Probabilitas (%)")
 ax.set_title("Probabilitas Luas Karhutla 2026 Melewati Ambang Risiko\n(threshold = rata-rata training 2015-2023)")
 ax.grid(axis="y", alpha=0.3)
@@ -179,6 +179,7 @@ for i, kode in enumerate(URUT):
     ax.set_title(LABEL_PROV[kode], fontsize=10)
     ax.set_xlabel("Luas (ha)")
     ax.legend(fontsize=7)
+    ax.tick_params(axis="x", rotation=30)
     ax.grid(alpha=0.25)
 axes[0].set_ylabel("Frekuensi simulasi")
 plt.suptitle("Distribusi Simulasi Monte Carlo Luas Karhutla 2026", fontsize=12)
