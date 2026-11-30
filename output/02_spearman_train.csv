@@ -1,0 +1,21 @@
+kode,provinsi,variabel,label,lag,n,rho_spearman,p_value,abs_rho
+kalbar,Kalimantan Barat,rain_total_mm,Curah Hujan Tahunan (mm),0,9,-0.6833333333333333,0.04244227208707231,0.6833333333333333
+kalbar,Kalimantan Barat,rain_total_mm,Curah Hujan Tahunan (mm),1,8,0.2142857142857143,0.6103444156452669,0.2142857142857143
+kalbar,Kalimantan Barat,tmax_mean,Suhu Maksimum Tahunan (C),0,9,0.5833333333333334,0.09918581647988327,0.5833333333333334
+kalbar,Kalimantan Barat,tmax_mean,Suhu Maksimum Tahunan (C),1,8,-0.880952380952381,0.0038503204637324005,0.880952380952381
+kalsel,Kalimantan Selatan,rain_total_mm,Curah Hujan Tahunan (mm),0,9,-0.8333333333333333,0.005265691029161747,0.8333333333333333
+kalsel,Kalimantan Selatan,rain_total_mm,Curah Hujan Tahunan (mm),1,8,0.28571428571428575,0.49272624501695717,0.28571428571428575
+kalsel,Kalimantan Selatan,tmax_mean,Suhu Maksimum Tahunan (C),0,9,0.5499999999999999,0.12497678418833194,0.5499999999999999
+kalsel,Kalimantan Selatan,tmax_mean,Suhu Maksimum Tahunan (C),1,8,-0.2380952380952381,0.5701563208157683,0.2380952380952381
+kalteng,Kalimantan Tengah,rain_total_mm,Curah Hujan Tahunan (mm),0,9,-0.7666666666666667,0.01594401657897403,0.7666666666666667
+kalteng,Kalimantan Tengah,rain_total_mm,Curah Hujan Tahunan (mm),1,8,-0.19047619047619052,0.6514014957024814,0.19047619047619052
+kalteng,Kalimantan Tengah,tmax_mean,Suhu Maksimum Tahunan (C),0,9,0.7666666666666667,0.01594401657897403,0.7666666666666667
+kalteng,Kalimantan Tengah,tmax_mean,Suhu Maksimum Tahunan (C),1,8,0.023809523809523815,0.9553740118158806,0.023809523809523815
+kaltim,Kalimantan Timur,rain_total_mm,Curah Hujan Tahunan (mm),0,9,-0.9166666666666666,0.0005066190663052083,0.9166666666666666
+kaltim,Kalimantan Timur,rain_total_mm,Curah Hujan Tahunan (mm),1,8,-0.28571428571428575,0.49272624501695717,0.28571428571428575
+kaltim,Kalimantan Timur,tmax_mean,Suhu Maksimum Tahunan (C),0,9,0.8666666666666667,0.002495398285990204,0.8666666666666667
+kaltim,Kalimantan Timur,tmax_mean,Suhu Maksimum Tahunan (C),1,8,-0.2380952380952381,0.5701563208157683,0.2380952380952381
+kalut,Kalimantan Utara,rain_total_mm,Curah Hujan Tahunan (mm),0,9,-0.26666666666666666,0.48792227483870076,0.26666666666666666
+kalut,Kalimantan Utara,rain_total_mm,Curah Hujan Tahunan (mm),1,8,-0.5714285714285715,0.13895995716070672,0.5714285714285715
+kalut,Kalimantan Utara,tmax_mean,Suhu Maksimum Tahunan (C),0,9,0.5499999999999999,0.12497678418833194,0.5499999999999999
+kalut,Kalimantan Utara,tmax_mean,Suhu Maksimum Tahunan (C),1,8,0.30952380952380953,0.4556448907375822,0.30952380952380953
