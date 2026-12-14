@@ -2,8 +2,8 @@
 03_regresi.py
 =============
 Regresi Linear Berganda dengan transformasi logaritmik pada Y.
-Train: 2015-2023. Test: 2024-2025.
-Prediktor: curah hujan & suhu maksimum, lag dipilih dari 02_spearman_terpilih.csv.
+Train: 1997-2020. Test: 2021-2025.
+Prediktor: curah hujan & suhu maksimum, lag dipilih dari 02_spearman_terpilih_train.csv.
 
 Output:
   output/03_koefisien_regresi.csv
@@ -58,8 +58,8 @@ for kode, g in df.groupby("kode"):
     cols = ["tahun", "luas_karhutla_ha", col_p, col_t]
     d = g[cols].dropna().copy()
 
-    train = d[d["tahun"] <= 2023].copy()
-    test  = d[d["tahun"] >= 2024].copy()
+    train = d[d["tahun"] <= 2020].copy()
+    test  = d[d["tahun"] >= 2021].copy()
 
     # Log-transform Y
     train["Y_log"] = np.log(train["luas_karhutla_ha"] + 1.0)
@@ -135,7 +135,7 @@ show_p = df_koef.pivot(index=["kode", "lag_hujan", "lag_suhu"],
                        columns="prediktor", values="p_value")
 print(show_p.round(4).to_string())
 
-print("\n=== EVALUASI MODEL vs BASELINE (test 2024-2025) ===")
+print("\n=== EVALUASI MODEL vs BASELINE (test 2021-2025) ===")
 print(df_eval.round(2).to_string(index=False))
 
 print("\n=== PREDIKSI TITIK DI DATA TEST ===")

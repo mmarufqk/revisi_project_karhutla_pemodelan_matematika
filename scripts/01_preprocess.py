@@ -1,8 +1,9 @@
 """
 01_preprocess.py
 ================
-Load 5 xlsx SiPongi (luas karhutla per provinsi) + 5 csv NASA POWER,
-agregasi ke tahunan, gabung jadi panel 55 baris (5 provinsi x 11 tahun).
+Load luas karhutla provinsi dari luas-karhutla-provinsi.xlsx (1997-2025)
++ 5 csv NASA POWER (1997-2025), agregasi ke tahunan, gabung jadi panel
+145 baris (5 provinsi x 29 tahun).
 Output: data_processed/panel.csv
 """
 
@@ -17,14 +18,15 @@ PROC = os.path.join(BASE, "data_processed")
 os.makedirs(PROC, exist_ok=True)
 
 PROVINSI = {
-    "kalbar":  {"nama": "Kalimantan Barat",   "xlsx": "luas-karhutla-kalbar.xlsx",  "csv": "nasa_power_kalbar.csv"},
-    "kalteng": {"nama": "Kalimantan Tengah",  "xlsx": "luas-karhutla-kalteng.xlsx", "csv": "nasa_power_kalteng.csv"},
-    "kalsel":  {"nama": "Kalimantan Selatan", "xlsx": "luas-karhutla-kalsel.xlsx",  "csv": "nasa_power_kalsel.csv"},
-    "kaltim":  {"nama": "Kalimantan Timur",   "xlsx": "luas-karhutla-kaltim.xlsx",  "csv": "nasa_power_kaltim.csv"},
-    "kalut":   {"nama": "Kalimantan Utara",   "xlsx": "luas-karhutla-kalut.xlsx",   "csv": "nasa_power_kalut.csv"},
+    "kalbar":  {"nama": "Kalimantan Barat",   "csv": "nasa_power_kalbar_9725.csv"},
+    "kalteng": {"nama": "Kalimantan Tengah",  "csv": "nasa_power_kalteng_9725.csv"},
+    "kalsel":  {"nama": "Kalimantan Selatan", "csv": "nasa_power_kalsel_9725.csv"},
+    "kaltim":  {"nama": "Kalimantan Timur",   "csv": "nasa_power_kaltim_9725.csv"},
+    "kalut":   {"nama": "Kalimantan Utara",   "csv": "nasa_power_kalut_9725.csv"},
 }
 
-TAHUN = list(range(2015, 2026))
+TAHUN = list(range(1997, 2026))
+FILE_PROVINSI_XLSX = "luas-karhutla-provinsi.xlsx"
 
 
 def parse_angka(x):
@@ -51,19 +53,23 @@ def get_kolom_tahun(df, tahun, path):
     raise KeyError(f"Kolom tahun {tahun} tidak ada di {path}. Kolom ada: {list(df.columns)}")
 
 
-def baca_sipongi(path):
-    """Return dict {tahun: luas_ha} dari baris Total."""
-    df = pd.read_excel(path, sheet_name=0)
-    if "Kabupaten" not in df.columns:
-        raise KeyError(f"Kolom 'Kabupaten' tidak ada di {path}. Kolom: {list(df.columns)}")
-    mask = df["Kabupaten"].astype(str).str.strip().str.lower() == "total"
-    if not mask.any():
-        raise ValueError(f"Baris 'Total' tidak ditemukan di {path}")
-    total_row = df[mask].iloc[0]
+def baca_sipongi_provinsi(path):
+    """Return dict {nama_provinsi: {tahun: luas_ha}} dari luas-karhutla-provinsi.xlsx."""
+    df = pd.read_excel(path, sheet_name="data")
+    if "Provinsi" not in df.columns:
+        raise KeyError(f"Kolom 'Provinsi' tidak ada di {path}. Kolom: {list(df.columns)}")
     out = {}
-    for th in TAHUN:
-        col = get_kolom_tahun(df, th, path)
-        out[th] = parse_angka(total_row[col])
+    for kode, meta in PROVINSI.items():
+        nama = meta["nama"]
+        mask = df["Provinsi"].astype(str).str.strip().str.lower() == nama.lower()
+        if not mask.any():
+            raise ValueError(f"Provinsi '{nama}' tidak ditemukan di {path}")
+        row = df[mask].iloc[0]
+        prov_map = {}
+        for th in TAHUN:
+            col = get_kolom_tahun(df, th, path)
+            prov_map[th] = parse_angka(row[col])
+        out[kode] = prov_map
     return out
 
 
@@ -126,10 +132,13 @@ def agregasi_tahunan(df_long, tahun):
 
 
 def main():
+    xlsx_path = os.path.join(RAW, FILE_PROVINSI_XLSX)
+    y_semua = baca_sipongi_provinsi(xlsx_path)
+
     rows = []
     for kode, meta in PROVINSI.items():
         print(f"[LOAD] {meta['nama']}")
-        y = baca_sipongi(os.path.join(RAW, meta["xlsx"]))
+        y = y_semua[kode]
         xlong = baca_nasa_power(os.path.join(RAW, meta["csv"]))
         for th in TAHUN:
             cl = agregasi_tahunan(xlong, th)

@@ -1,0 +1,5 @@
+,rain_total_mm,tmax_mean,t2m_mean,rh_mean
+rain_total_mm,1.0,-0.1983,-0.0931,0.1767
+tmax_mean,-0.1983,1.0,0.6193,-0.5249
+t2m_mean,-0.0931,0.6193,1.0,-0.9038
+rh_mean,0.1767,-0.5249,-0.9038,1.0

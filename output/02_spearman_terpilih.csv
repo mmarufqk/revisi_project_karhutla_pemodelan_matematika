@@ -1,11 +1,11 @@
 kode,provinsi,variabel,lag,n,rho_spearman,p_value
-kalbar,Kalimantan Barat,rain_total_mm,0,11,-0.7545454545454545,0.007282041008429154
-kalbar,Kalimantan Barat,tmax_mean,0,11,0.5,0.11730680301423817
-kalsel,Kalimantan Selatan,rain_total_mm,0,11,-0.7818181818181819,0.004473162252783043
-kalsel,Kalimantan Selatan,tmax_mean,0,11,0.3181818181818182,0.34029761418190335
-kalteng,Kalimantan Tengah,rain_total_mm,0,11,-0.6272727272727273,0.03884525362035334
-kalteng,Kalimantan Tengah,tmax_mean,0,11,0.7363636363636363,0.009759535959916904
-kaltim,Kalimantan Timur,rain_total_mm,0,11,-0.9181818181818183,6.661451941355569e-05
-kaltim,Kalimantan Timur,tmax_mean,0,11,0.7727272727272727,0.005299487178643862
-kalut,Kalimantan Utara,rain_total_mm,0,11,-0.15454545454545454,0.6500339654975799
-kalut,Kalimantan Utara,tmax_mean,0,11,0.41818181818181827,0.20057021703405048
+kalbar,Kalimantan Barat,rain_total_mm,0,29,-0.24975369458128074,0.1913402292843796
+kalbar,Kalimantan Barat,tmax_mean,0,29,0.10394088669950736,0.5915615957395323
+kalsel,Kalimantan Selatan,rain_total_mm,0,29,-0.6364532019704431,0.000206003690624101
+kalsel,Kalimantan Selatan,tmax_mean,0,29,0.5635467980295564,0.0014556101120546997
+kalteng,Kalimantan Tengah,rain_total_mm,0,29,-0.4999999999999999,0.005745712642685757
+kalteng,Kalimantan Tengah,tmax_mean,0,29,0.27093596059113295,0.15514062747466234
+kaltim,Kalimantan Timur,rain_total_mm,0,29,-0.6620689655172413,9.156848592150423e-05
+kaltim,Kalimantan Timur,tmax_mean,0,29,0.48029556650246297,0.008364101519324237
+kalut,Kalimantan Utara,rain_total_mm,0,29,-0.03449975776326555,0.8589843328711574
+kalut,Kalimantan Utara,tmax_mean,0,29,-0.013307049422973853,0.9453785743746295

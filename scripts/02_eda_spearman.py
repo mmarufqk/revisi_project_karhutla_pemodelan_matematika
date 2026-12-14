@@ -1,12 +1,16 @@
 """
 02_eda_spearman.py
 ==================
-EDA + korelasi Spearman + plot tren luas karhutla.
+EDA + korelasi Spearman + cek korelasi antar variabel iklim + plot tren luas karhutla.
+Train: 1997-2020 | Test: 2021-2025 | Refit penuh: 1997-2025.
 
 Output:
   output/02_deskriptif.csv
+  output/02_korelasi_iklim.csv
   output/02_spearman_full.csv       -> semua kombinasi (var x lag) per provinsi
-  output/02_spearman_terpilih.csv   -> lag terbaik per provinsi per variabel
+  output/02_spearman_terpilih.csv   -> lag terbaik per provinsi per variabel (refit penuh)
+  output/02_spearman_train.csv
+  output/02_spearman_terpilih_train.csv
   output/02_tren_luas_karhutla.png
 """
 
@@ -40,11 +44,18 @@ LABEL_PROV = {
 }
 
 # ---------- 1. Deskriptif ----------
-desc = (df.groupby("kode")[["luas_karhutla_ha", "rain_total_mm", "tmax_mean"]]
+desc = (df.groupby("kode")[["luas_karhutla_ha", "rain_total_mm", "tmax_mean", "t2m_mean", "rh_mean"]]
           .agg(["mean", "std", "min", "max"]).round(2))
 desc.to_csv(os.path.join(OUT, "02_deskriptif.csv"))
 print("=== DESKRIPTIF ===")
 print(desc.to_string())
+
+# ---------- 1b. Korelasi antar 4 variabel iklim (cek redundansi) ----------
+iklim_cols = ["rain_total_mm", "tmax_mean", "t2m_mean", "rh_mean"]
+corr_iklim = df[iklim_cols].corr(method="pearson").round(4)
+corr_iklim.to_csv(os.path.join(OUT, "02_korelasi_iklim.csv"))
+print("\n=== KORELASI PEARSON ANTAR VARIABEL IKLIM (1997-2025) ===")
+print(corr_iklim.to_string())
 
 
 # ---------- 2. Spearman ----------
@@ -84,11 +95,11 @@ def hitung_spearman(data):
     return sp
 
 
-# Spearman menggunakan seluruh data (2015–2025)
+# Spearman menggunakan seluruh data (1997–2025)
 sp_full = hitung_spearman(df)
 
-# Spearman hanya menggunakan data training (2015–2023)
-df_train = df[df["tahun"] <= 2023].copy()
+# Spearman hanya menggunakan data training (1997–2020)
+df_train = df[df["tahun"] <= 2020].copy()
 sp_train = hitung_spearman(df_train)
 
 # Simpan seluruh kombinasi variabel dan lag
@@ -138,7 +149,7 @@ print(sp_full[
 print("\n=== LAG TERPILIH (seluruh data) ===")
 print(terpilih_full.round(4).to_string(index=False))
 
-print("\n=== LAG TERPILIH (data training 2015–2023) ===")
+print("\n=== LAG TERPILIH (data training 1997–2020) ===")
 print(terpilih_train.round(4).to_string(index=False))
 
 

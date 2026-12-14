@@ -1,7 +1,7 @@
 """
 04_montecarlo.py
 ================
-Refit regresi pada seluruh data valid (2015-2025 atau 2016-2025 jika lag1),
+Refit regresi pada seluruh data valid (1997-2025 atau 1998-2025 jika lag1),
 lalu Monte Carlo residual bootstrap untuk prediksi 2026.
 
 Strategi X_2026:
@@ -98,7 +98,7 @@ for kode in URUT:
     pi_10 = float(np.percentile(y_sim, 10))
     pi_90 = float(np.percentile(y_sim, 90))
 
-    # Threshold = mean training 2015-2023 (dari script 03)
+    # Threshold = mean training 1997-2020 (dari script 03)
     threshold = float(eval_df[eval_df["kode"] == kode]["baseline_ha"].iloc[0])
     prob_gt = float(np.mean(y_sim > threshold))
 
@@ -161,7 +161,7 @@ for b, p in zip(bars, probs):
             f"{p:.1f}%", ha="center", fontsize=10, fontweight="bold")
 ax.set_ylim(0, max(probs) * 1.15)
 ax.set_ylabel("Probabilitas (%)")
-ax.set_title("Probabilitas Luas Karhutla 2026 Melewati Ambang Risiko\n(threshold = rata-rata training 2015-2023)")
+ax.set_title("Probabilitas Luas Karhutla 2026 Melewati Ambang Risiko\n(threshold = rata-rata training 1997-2020)")
 ax.grid(axis="y", alpha=0.3)
 plt.xticks(rotation=15)
 plt.tight_layout()
